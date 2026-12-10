@@ -1006,28 +1006,25 @@
         outline-offset: 2px;
       }
 
-      /* === Step 2: Simulador de Impacto (Sem Scroll Vertical no Desktop) === */
+      /* === Step 2: Simulador de Impacto (Compacto, Sem Espaços Vazios) === */
       .p27-body.is-step2 {
-        overflow: hidden;
-        padding: clamp(10px, 1.35vh, 14px) clamp(14px, 2.4vw, 26px);
-        display: flex;
-        flex-direction: column;
+        overflow-y: auto;
+        display: grid;
+        align-content: center;
+        padding: clamp(10px, 1.8vh, 22px) clamp(14px, 2.4vw, 26px);
       }
 
       .p27-container.is-step2 {
-        height: 100%;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        gap: clamp(8px, 1.1vh, 11px);
+        width: min(880px, 100%);
+        height: auto;
+        margin: 0 auto;
+        display: grid;
+        gap: 10px;
       }
 
-      @media (width <= 1050px), (height <= 640px) {
+      @media (height <= 680px) {
         .p27-body.is-step2 {
-          overflow-y: auto;
-        }
-        .p27-container.is-step2 {
-          height: auto;
+          align-content: start;
         }
       }
 
@@ -1035,14 +1032,13 @@
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        gap: 8px 18px;
+        gap: 6px 16px;
         flex-wrap: wrap;
-        flex-shrink: 0;
       }
 
       .p27-step2-head h1 {
         font-family: var(--font-display);
-        font-size: clamp(18px, 1.85vw, 23px);
+        font-size: clamp(18px, 1.8vw, 22px);
         font-weight: 760;
         letter-spacing: -0.025em;
         color: #0b0b11;
@@ -1056,23 +1052,21 @@
 
       .p27-step2-head p {
         color: #475569;
-        font-size: 12.5px;
+        font-size: 12.2px;
         line-height: 1.35;
         margin: 0;
       }
 
       .p27-sim {
-        flex: 1;
-        min-height: 0;
+        height: auto;
         background: #0a0d16;
         border: 1px solid var(--ink-800);
         border-radius: 20px;
-        padding: clamp(13px, 1.6vh, 18px) clamp(16px, 2vw, 22px);
+        padding: 14px 18px;
         box-shadow: 0 24px 60px -26px rgba(2, 6, 23, 0.75);
         display: grid;
-        grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-        grid-template-rows: auto minmax(0, 1fr);
-        gap: clamp(10px, 1.3vh, 14px) clamp(16px, 2vw, 24px);
+        grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+        gap: 12px 18px;
         align-items: stretch;
       }
 
@@ -1083,27 +1077,25 @@
         justify-content: space-between;
         gap: 12px;
         flex-wrap: wrap;
-        padding-bottom: clamp(8px, 1.1vh, 12px);
+        padding-bottom: 10px;
         border-bottom: 1px solid #1c2233;
       }
 
-      @media (width <= 1050px) {
+      @media (width <= 960px) {
         .p27-sim {
           grid-template-columns: 1fr;
-          grid-template-rows: auto;
         }
       }
 
       .p27-controls {
         display: grid;
-        gap: clamp(6px, 0.95vh, 10px);
-        align-content: space-between;
-        min-height: 0;
+        gap: 9px;
+        align-content: start;
       }
 
       .p27-slider-block {
         display: grid;
-        gap: 2px;
+        gap: 1px;
       }
 
       .p27-slider-head {
@@ -1251,7 +1243,7 @@
         );
         appearance: none;
         inline-size: 100%;
-        block-size: 1.45rem;
+        block-size: 1.35rem;
         margin: 0;
         padding: 0;
         border: 0;
@@ -1328,23 +1320,23 @@
 
       .p27-check-group {
         display: grid;
-        gap: clamp(5px, 0.75vh, 8px);
-        padding-top: clamp(6px, 0.9vh, 9px);
+        gap: 6px;
+        padding-top: 8px;
         border-top: 1px solid #1c2233;
       }
 
       .p27-check-label {
         display: flex;
         align-items: flex-start;
-        gap: 10px;
+        gap: 9px;
         cursor: pointer;
-        padding: 2px;
+        padding: 1px 2px;
         border-radius: 10px;
       }
 
       .p27-check-input {
-        width: 18px;
-        height: 18px;
+        width: 17px;
+        height: 17px;
         margin-top: 2px;
         flex-shrink: 0;
         accent-color: var(--accent-400);
@@ -1354,7 +1346,7 @@
       .p27-check-title {
         display: block;
         font-family: var(--font-display);
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 700;
         color: #fff;
         line-height: 1.2;
@@ -1362,14 +1354,14 @@
 
       .p27-check-desc {
         display: block;
-        font-size: 11.8px;
+        font-size: 11.4px;
         color: var(--ink-400);
-        line-height: 1.3;
+        line-height: 1.28;
         margin-top: 1px;
       }
 
       .p27-sub-slider {
-        padding: 8px 12px 4px;
+        padding: 7px 11px 3px;
         border-radius: 12px;
         background: #121725;
         border: 1px solid #242d44;
@@ -1404,19 +1396,19 @@
 
       .p27-results {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
-        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+        gap: 12px;
         min-width: 0;
         min-height: 0;
       }
 
       .p27-res-card {
         border-radius: 16px;
-        padding: clamp(13px, 1.5vh, 18px) 16px;
+        padding: 15px 15px;
         display: flex;
         flex-direction: column;
         justify-content: flex-start;
-        gap: clamp(8px, 1.1vh, 13px);
+        gap: 10px;
         min-width: 0;
         min-height: 0;
       }
@@ -1435,7 +1427,7 @@
 
       .p27-res-title {
         font-family: var(--font-display);
-        font-size: 14.5px;
+        font-size: 14px;
         font-weight: 740;
         margin: 0;
         letter-spacing: -0.01em;
@@ -1443,17 +1435,18 @@
 
       .p27-dl {
         margin: 0;
+        flex: 1;
         display: grid;
-        gap: clamp(6px, 0.9vh, 10px);
-        flex: 0 0 auto;
+        grid-template-rows: repeat(4, minmax(0, 1fr));
+        gap: 6px;
       }
 
       .p27-dl-row {
         display: grid;
-        align-content: start;
+        align-content: center;
         gap: 3px;
-        min-height: clamp(56px, 7.6vh, 68px);
-        padding-bottom: clamp(6px, 0.9vh, 9px);
+        min-height: 0;
+        padding-bottom: 6px;
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
 
@@ -1464,11 +1457,11 @@
       .p27-dl-row:last-child {
         padding-bottom: 0;
         border-bottom: none;
-        min-height: clamp(48px, 6.4vh, 58px);
+        min-height: 0;
       }
 
       .p27-dl dt {
-        font-size: 12px;
+        font-size: 11.8px;
         font-weight: 600;
         color: var(--ink-400);
         margin: 0;
@@ -1481,7 +1474,7 @@
       .p27-dl dd {
         margin: 0;
         font-family: var(--font-display);
-        font-size: clamp(18px, 1.75vw, 24px);
+        font-size: clamp(18px, 1.65vw, 22px);
         font-weight: 760;
         line-height: 1.1;
         letter-spacing: -0.025em;
@@ -1492,7 +1485,7 @@
       .p27-dd-wrap {
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 4px;
         align-items: flex-start;
       }
 
@@ -1503,7 +1496,7 @@
         width: fit-content;
         max-width: 100%;
         font-family: var(--font-mono);
-        font-size: 10.5px;
+        font-size: 10.2px;
         font-weight: 700;
         padding: 2px 8px;
         border-radius: 999px;
@@ -1524,13 +1517,14 @@
       }
 
       .p27-card-annual {
-        margin-top: auto;
+        margin-top: 2px;
         padding-top: 9px;
         border-top: 1px solid rgba(4, 9, 20, 0.16);
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         gap: 4px;
+        flex-shrink: 0;
       }
 
       .p27-card-annual-label {
@@ -2263,26 +2257,29 @@
         gap: 12px;
         padding: 10px 14px;
         border-radius: 14px;
-        border: 1px solid #1e273b;
+        border: 1px solid #1d263b;
         border-left: 4px solid transparent;
-        background: #0b0f1a;
-        color: #94a3b8;
+        background: #0c101c;
+        color: #8c9ab5;
+        opacity: 0.84;
         box-shadow: none;
-        transition: border-color 0.18s, background 0.18s, color 0.18s;
+        transition: border-color 0.18s, background 0.18s, color 0.18s, opacity 0.18s, box-shadow 0.18s;
       }
 
       .p27-pillar-btn:hover {
+        opacity: 1;
         color: #e2e8f0;
-        border-color: #2f3c59;
-        background: #111829;
+        border-color: #324163;
+        background: #141c2f;
       }
 
       .p27-pillar-btn[aria-current="true"] {
-        color: #ffffff;
-        background: #131e33;
-        border-color: rgba(33, 248, 240, 0.58);
-        border-left-color: #21f8f0;
-        box-shadow: none;
+        opacity: 1;
+        color: #050a14;
+        background: linear-gradient(135deg, #21f8f0 0%, #34f5e0 100%);
+        border-color: #7cfef9;
+        border-left-color: #050a14;
+        box-shadow: 0 8px 22px -10px rgba(33, 248, 240, 0.72);
       }
 
       .p27-pillar-btn:focus-visible {
@@ -2304,9 +2301,9 @@
       }
 
       .p27-pillar-btn[aria-current="true"] .p27-pillar-ico {
-        background: #0d2f3c;
-        border-color: rgba(33, 248, 240, 0.45);
-        color: #4dfbf4;
+        background: rgba(5, 10, 20, 0.14);
+        border-color: rgba(5, 10, 20, 0.22);
+        color: #050a14;
       }
 
       .p27-pillar-meta {
@@ -2327,6 +2324,11 @@
         text-overflow: ellipsis;
       }
 
+      .p27-pillar-btn[aria-current="true"] .p27-pillar-name {
+        font-weight: 800;
+        color: #050a14;
+      }
+
       .p27-pillar-q {
         font-family: var(--font-mono);
         font-size: 10.5px;
@@ -2338,7 +2340,8 @@
       }
 
       .p27-pillar-btn[aria-current="true"] .p27-pillar-q {
-        color: #67e8f9;
+        color: rgba(5, 10, 20, 0.78);
+        font-weight: 700;
       }
 
       .p27-pillar-arrow {
@@ -2352,8 +2355,8 @@
       }
 
       .p27-pillar-btn[aria-current="true"] .p27-pillar-arrow {
-        color: #4dfbf4;
-        transform: translateX(2px);
+        color: #050a14;
+        transform: translateX(3px);
       }
 
       .p27-pillar-detail {
@@ -2552,22 +2555,6 @@
         line-height: 1.44;
         color: #cbd5e1;
         margin: 0;
-      }
-
-      .p27-pillar-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        padding-top: 9px;
-        border-top: 1px solid #1c2233;
-        flex-shrink: 0;
-      }
-
-      .p27-pillar-count {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--ink-400);
       }
 
       /* === Dedicated A4 Print Stylesheet (PDF) === */
@@ -3336,47 +3323,178 @@ function gerarAnalisePlano2027({ canais, sim, base, res }) {
     },
   ];
 
+  const hasML = canais.has(`mercadolivre`);
+  const hasShopee = canais.has(`shopee`);
+  const hasAmazon = canais.has(`amazon`);
+  const hasMagalu = canais.has(`magalu`);
+  const hasShein = canais.has(`shein`);
+  const qtdCanais = ativos.length;
+
+  const fullCanais = [];
+  if (hasML) fullCanais.push(`Mercado Envios Full`);
+  if (hasAmazon) fullCanais.push(`Amazon FBA`);
+  if (hasMagalu) fullCanais.push(`Magalu Entregas`);
+  if (hasShopee) fullCanais.push(`Shopee Envios`);
+  const textoFull =
+    fullCanais.length > 0 ? fullCanais.join(`, `) : `Fulfillment dos canais`;
+
+  const fatHoje = res.hoje.faturamento;
+  const porte =
+    fatHoje < 30000
+      ? `iniciante`
+      : fatHoje < 150000
+      ? `crescimento`
+      : fatHoje < 500000
+      ? `escala`
+      : `enterprise`;
+
+  const convBaixa = base.conversaoAtual < 2.0;
+  const convAlta = base.conversaoAtual >= 5.0;
+  const convRel = base.conversaoAtual > 0 ? convDiff / base.conversaoAtual : 0;
+  const saltoConv = convDiff >= 1.5 || convRel >= 0.3;
+
+  const lucroNegHoje = res.hoje.lucro < 0;
+  const lucroNegProj = res.projetado.lucro < 0;
+  const margemApertada = sim.margem < 15;
+  const margemSaudavel = sim.margem >= 22;
+
+  const ticketBaixo = base.ticket < 80;
+  const ticketAlto = base.ticket >= 250;
+  const ticketSubiu = sim.ticket > base.ticket * 1.08;
+
+  const semAds = base.investimentoAds <= 0;
+  const acosCritico = acosHoje > 15 || (sim.margem > 1 && acosHoje > sim.margem);
+  const acosAlto = acosHoje > 8;
+  const visitasSubiram = res.projetado.visitas > base.visitas * 1.15;
+
+  function selecionarAcoesPilar(pool, qtd = 3) {
+    const elegiveis = pool.filter((item) => (item.condicao ? item.condicao() : true));
+    const candidatos = elegiveis.length >= qtd ? elegiveis : pool;
+    const ordemPrio = { urgente: 0, alta: 1, atencao: 2 };
+    const ordenar = (arr) =>
+      [...arr].sort((a, b) => (b.peso || 0) - (a.peso || 0));
+
+    const poolIA = ordenar(candidatos.filter((item) => item.ia));
+    const poolBase = ordenar(candidatos.filter((item) => !item.ia));
+    const escolhidas = [];
+
+    if (poolIA.length > 0) escolhidas.push(poolIA[0]);
+    for (const item of poolBase) {
+      if (escolhidas.length >= qtd) break;
+      escolhidas.push(item);
+    }
+    if (escolhidas.length < qtd) {
+      for (const item of ordenar(pool)) {
+        if (escolhidas.length >= qtd) break;
+        if (!escolhidas.includes(item)) escolhidas.push(item);
+      }
+    }
+
+    return escolhidas.sort(
+      (a, b) =>
+        (ordemPrio[a.prioridade] ?? 2) - (ordemPrio[b.prioridade] ?? 2) ||
+        (b.peso || 0) - (a.peso || 0)
+    );
+  }
+
   const planos = [
     {
       id: `tributo`,
       curto: `Reforma Tributária & Margem`,
       titulo: `Reforma Tributária & Blindagem de Margem`,
-      horizonte: `Q1 2027 · Prioridade Alta`,
+      horizonte:
+        lucroNegHoje || lucroNegProj
+          ? `Imediato · Estancamento & Margem`
+          : `Q1 2027 · Prioridade Alta`,
       metaDestaque: `Margem alvo: ${sim.margem}% antes dos Ads`,
-      contexto: `Antes de acelerar volume em 2027, garanta que cada venda deixe lucro real considerando a transição tributária (IBS/CBS), as tarifas específicas de cada marketplace e auditoria contínua por IA.`,
-      acoes: [
+      contexto: lucroNegHoje
+        ? `Com lucro atual negativo em ${formatarMoedaAbreviadaP27(res.hoje.lucro).completo}/mês (ACOS ${p27FmtDec.format(acosHoje)}%), o foco imediato é estancar vazamentos antes da transição IBS/CBS com auditoria contínua por IA.`
+        : porte === `escala` || porte === `enterprise`
+        ? `No seu patamar de ${formatarMoedaAbreviadaP27(fatHoje).texto}/mês, pequenas variações de alíquota na transição IBS/CBS e comissões por canal exigem revisão fiscal e controle de margem por IA.`
+        : `Antes de acelerar volume em 2027, garanta que cada venda em ${nomesAtivos} deixe lucro real após IBS/CBS, taxas fixas e frete, apoiado por auditoria inteligente com IA.`,
+      acoes: selecionarAcoesPilar([
         {
-          titulo: `Revisão fiscal para IBS/CBS 2026–2027`,
+          titulo: `Estancamento imediato de SKUs no prejuízo`,
           prioridade: `urgente`,
           prioridadeLabel: `Urgente`,
           ia: false,
+          peso: 100,
+          condicao: () => lucroNegHoje || lucroNegProj || margemApertada,
           partes: [
-            `Mapear NCMs, alíquota efetiva e impacto de créditos fiscais no seu regime para atualizar a margem líquida antes das campanhas de 2027.`,
+            `Pausar anúncios deficitários e reajustar preços nos produtos com margem de ${sim.margem}% até zerar vendas negativas antes de escalar verba.`,
           ],
         },
         {
-          titulo: `Auditoria inteligente de margem e tributos com IA`,
-          prioridade: `alta`,
-          prioridadeLabel: `Prioridade Alta`,
-          ia: true,
+          titulo: `Blindagem contra taxa fixa em ticket baixo`,
+          prioridade: `urgente`,
+          prioridadeLabel: `Urgente`,
+          ia: false,
+          peso: 92,
+          condicao: () => ticketBaixo,
           partes: [
-            `Usar IA para cruzar planilhas de CMV, NCMs, regras de IBS/CBS e comissões por canal, sinalizando SKUs em risco e preservando `,
-            deltaLucro > 0
-              ? { gain: `+${lucroGainTxt}/mês de lucro` }
-              : `a rentabilidade por unidade`,
+            `Com ticket atual de ${formatarMoedaSliderP27(base.ticket)}, a tarifa fixa por pedido pesa mais na margem; criar kits para diluir taxa e frete.`,
+          ],
+        },
+        {
+          titulo: `Planejamento IBS/CBS & aproveitamento de créditos`,
+          prioridade: `urgente`,
+          prioridadeLabel: `Urgente`,
+          ia: false,
+          peso: 90,
+          condicao: () => porte === `escala` || porte === `enterprise`,
+          partes: [
+            `Revisar regime tributário, créditos fiscais de compra/frete e NCMs para defender o lucro líquido de `,
+            deltaLucro > 0 ? { gain: `+${lucroGainTxt}/mês` } : `toda a operação`,
+            ` em 2027.`,
+          ],
+        },
+        {
+          titulo: `Auditoria emergencial de margem e tributos com IA`,
+          prioridade: `urgente`,
+          prioridadeLabel: `Urgente`,
+          ia: true,
+          peso: 96,
+          condicao: () => lucroNegHoje || margemApertada,
+          partes: [
+            `Cruzar CMV, impostos IBS/CBS e comissões em ${nomesAtivos} usando IA para apontar quais SKUs precisam de reajuste urgente e recuperar `,
+            deltaLucro > 0 ? { gain: `+${lucroGainTxt}/mês` } : `margem positiva`,
             `.`,
           ],
         },
         {
-          titulo: `Trava automática de margem na Calculadora`,
+          titulo: `Monitoramento preditivo de tributos e margem com IA`,
+          prioridade: `alta`,
+          prioridadeLabel: `Prioridade Alta`,
+          ia: true,
+          peso: 85,
+          condicao: () => !lucroNegHoje && !margemApertada,
+          partes: [
+            `Usar IA para simular alíquotas IBS/CBS por NCM e alertar automaticamente se mudanças de frete ou tarifa ameaçarem `,
+            deltaLucro > 0 ? { gain: `+${lucroGainTxt}/mês de ganho` } : `a meta de ${sim.margem}%`,
+            `.`,
+          ],
+        },
+        {
+          titulo: `Revisão fiscal IBS/CBS e preço mínimo por canal`,
+          prioridade: `alta`,
+          prioridadeLabel: `Prioridade Alta`,
+          ia: false,
+          peso: 78,
+          partes: [
+            `Atualizar precificação em ${nomesAtivos} validando alíquota efetiva, frete por peso e taxa fixa na Calculadora de Margem.`,
+          ],
+        },
+        {
+          titulo: `Trava automática de margem em cupons e ofertas`,
           prioridade: `atencao`,
           prioridadeLabel: `Atenção`,
           ia: false,
+          peso: 65,
           partes: [
-            `Simular comissão, taxa fixa, frete por peso e imposto por canal e travar um piso mínimo para nenhum SKU entrar em cupons no prejuízo.`,
+            `Definir piso inegociável de ${margemSaudavel ? `rentabilidade` : `${sim.margem}%`} para nenhum SKU participar de campanhas no prejuízo.`,
           ],
         },
-      ],
+      ]),
     },
     {
       id: `anuncio`,
@@ -3387,44 +3505,100 @@ function gerarAnalisePlano2027({ canais, sim, base, res }) {
         convDiff > 0
           ? `Conversão: ${formatarConversaoPad(base.conversaoAtual)}% → ${formatarConversaoPad(sim.conversao)}%`
           : `Meta: ${formatarConversaoPad(sim.conversao)}% de conversão`,
-      contexto: `Converter mais visitantes em compradores é a alavanca mais rápida da operação: combinando ficha técnica forte, provas sociais e IA criativa você multiplica pedidos sem inflar verba.`,
-      acoes: [
+      contexto: convBaixa
+        ? `Sua conversão atual de ${formatarConversaoPad(base.conversaoAtual)}% indica perda expressiva de tráfego na página do produto; destravar títulos, mídia visual e IA criativa é o caminho mais rápido para ${p27FmtInt.format(res.projetado.pedidos)} pedidos/mês.`
+        : convAlta
+        ? `Com conversão já forte (${formatarConversaoPad(base.conversaoAtual)}%), o desafio em 2027 é defender primeiras posições, ampliar ticket médio e escalar criativos com IA.`
+        : `Elevar a conversão de ${formatarConversaoPad(base.conversaoAtual)}% para ${formatarConversaoPad(sim.conversao)}% multiplica vendas sem inflar proporcionalmente a compra de tráfego.`,
+      acoes: selecionarAcoesPilar([
         {
-          titulo: `Criação de mídia, SEO e análise de objeções com IA`,
+          titulo: `Reestruturação completa da página (Curva A)`,
           prioridade: `urgente`,
           prioridadeLabel: `Urgente`,
-          ia: true,
+          ia: false,
+          peso: 98,
+          condicao: () => convBaixa || saltoConv,
           partes: [
-            `Aplicar IA para minerar perguntas e avaliações dos compradores, gerar variações de títulos SEO e produzir imagens ambientadas com benefícios visuais para gerar `,
-            deltaPedidos > 0
-              ? { gain: `+${p27FmtInt.format(deltaPedidos)} pedidos/mês` }
-              : `mais conversão orgânica`,
+            `Corrigir título, fotos de benefício, tabela de medidas e prova social nos top 20% SKUs para sair de ${formatarConversaoPad(base.conversaoAtual)}% rumo a `,
+            convDiff > 0 ? { gain: `${formatarConversaoPad(sim.conversao)}%` } : `maior conversão`,
             `.`,
           ],
         },
         {
-          titulo: `Posicionamento e reputação nas primeiras páginas`,
+          titulo: `Defesa de liderança e prova social avançada`,
           prioridade: `alta`,
           prioridadeLabel: `Prioridade Alta`,
           ia: false,
+          peso: 84,
+          condicao: () => convAlta,
           partes: [
-            `Manter SLA de resposta ágil, zero reclamações, envios no prazo e fluxo contínuo de avaliações reais com foto e vídeo.`,
+            `Blindar os campeões em ${nomesAtivos} com vídeo demonstrativo, respostas rápidas e captação constante de avaliações com foto.`,
           ],
         },
         {
-          titulo: `Kits e combos para elevar Ticket Médio`,
-          prioridade: `atencao`,
-          prioridadeLabel: `Atenção`,
+          titulo: `Conversão consultiva para ticket alto (${formatarMoedaSliderP27(base.ticket)})`,
+          prioridade: `alta`,
+          prioridadeLabel: `Prioridade Alta`,
           ia: false,
+          peso: 86,
+          condicao: () => ticketAlto,
           partes: [
-            `Criar kits complementares levando o ticket de ${formatarMoedaSliderP27(base.ticket)} para `,
+            `Produtos de maior valor exigem comparativo visual, garantia destacada e FAQ anti-objeções para acelerar a decisão rumo a `,
+            deltaPedidos > 0 ? { gain: `+${p27FmtInt.format(deltaPedidos)} pedidos/mês` } : `mais fechamentos`,
+            `.`,
+          ],
+        },
+        {
+          titulo: `Engenharia de kits para elevar Ticket Médio`,
+          prioridade: ticketSubiu || ticketBaixo ? `alta` : `atencao`,
+          prioridadeLabel: ticketSubiu || ticketBaixo ? `Prioridade Alta` : `Atenção`,
+          ia: false,
+          peso: ticketSubiu ? 90 : 76,
+          partes: [
+            `Agrupar itens complementares levando o ticket de ${formatarMoedaSliderP27(base.ticket)} para `,
             sim.ticket > base.ticket
               ? { gain: formatarMoedaSliderP27(sim.ticket) }
               : formatarMoedaSliderP27(sim.ticket),
-            `, diluindo a taxa fixa e o frete por pedido.`,
+            `, diluindo frete e taxa fixa.`,
           ],
         },
-      ],
+        {
+          titulo: `Mídia, SEO e análise de objeções com IA`,
+          prioridade: convBaixa ? `urgente` : `alta`,
+          prioridadeLabel: convBaixa ? `Urgente` : `Prioridade Alta`,
+          ia: true,
+          peso: 94,
+          condicao: () => !convAlta,
+          partes: [
+            `Usar IA para minerar dúvidas e reclamações recorrentes, reescrever títulos SEO e gerar infográficos explicativos focando `,
+            deltaPedidos > 0
+              ? { gain: `+${p27FmtInt.format(deltaPedidos)} pedidos/mês` }
+              : `conversão orgânica`,
+            `.`,
+          ],
+        },
+        {
+          titulo: `Laboratório contínuo de SEO e criativos com IA`,
+          prioridade: `alta`,
+          prioridadeLabel: `Prioridade Alta`,
+          ia: true,
+          peso: 88,
+          condicao: () => convAlta,
+          partes: [
+            `Testar variações de capas, vídeos curtos e palavras-chave emergentes assistidos por IA para sustentar ${formatarConversaoPad(sim.conversao)}% em alta demanda.`,
+          ],
+        },
+        {
+          titulo: `SLA de reputação e posicionamento orgânico`,
+          prioridade: `atencao`,
+          prioridadeLabel: `Atenção`,
+          ia: false,
+          peso: 68,
+          partes: [
+            `Manter expedição no prazo, baixo índice de mediações e estoque estável para segurar relevância nas primeiras páginas.`,
+          ],
+        },
+      ]),
     },
     {
       id: `trafego`,
@@ -3432,50 +3606,99 @@ function gerarAnalisePlano2027({ canais, sim, base, res }) {
       titulo: `Tráfego Pago (Ads) & Crescimento Orgânico`,
       horizonte: `Contínuo · Eficiência de Aquisição`,
       metaDestaque: `ROAS: ${p27FmtDec.format(roasHoje)}x → ${p27FmtDec.format(roasProj)}x`,
-      contexto: `Unir campanhas segmentadas por margem, SEO interno e automação com IA reduz o ACOS (${p27FmtDec.format(acosHoje)}% → ${p27FmtDec.format(acosProj)}%) e constrói tráfego recorrente mais barato.`,
-      acoes: [
+      contexto: semAds
+        ? `Você ainda não investe em Ads; combinar ativação gradual de mídia paga com tráfego orgânico e IA vai acelerar suas ${p27FmtInt.format(res.projetado.visitas)} visitas/mês mantendo lucro controlado.`
+        : sim.otimizarAds
+        ? `Com a meta de reduzir ${sim.reducaoAds}% dos Ads mantendo vendas, IA e segmentação rígida são vitais para cortar desperdício e elevar o ROAS para ${p27FmtDec.format(roasProj)}x.`
+        : `Unir segmentação por rentabilidade, tráfego orgânico e IA reduz o ACOS (${p27FmtDec.format(acosHoje)}% → ${p27FmtDec.format(acosProj)}%) enquanto escala visitas qualificadas.`,
+      acoes: selecionarAcoesPilar([
         {
-          titulo: `Inteligência de leilões e palavras-chave com IA`,
+          titulo: `Ativação estruturada de Ads nos campeões`,
           prioridade: `urgente`,
           prioridadeLabel: `Urgente`,
-          ia: true,
+          ia: false,
+          peso: 98,
+          condicao: () => semAds,
           partes: [
-            `Usar IA para analisar relatórios de termos de busca, sugerir negativações semanais, clusterizar campanhas por ROAS/margem e criar variações de criativos.`,
+            `Iniciar campanhas com orçamento controlado apenas nos anúncios já validados e com margem acima de ${sim.margem}% para ganhar velocidade de vendas.`,
           ],
         },
         {
-          titulo: sim.otimizarAds
-            ? `Eficiência de verba (−${sim.reducaoAds}% em Ads)`
-            : `Escala controlada de ACOS`,
+          titulo: `Plano cirúrgico de eficiência (−${sim.reducaoAds}% em Ads)`,
+          prioridade: `urgente`,
+          prioridadeLabel: `Urgente`,
+          ia: false,
+          peso: 96,
+          condicao: () => sim.otimizarAds && !semAds,
+          partes: [
+            `Pausar campanhas abaixo do ROAS mínimo e concentrar `,
+            { gain: `${formatarMoedaAbreviadaP27(res.projetado.ads).completo}/mês` },
+            ` nos SKUs de maior conversão orgânica.`,
+          ],
+        },
+        {
+          titulo: `Estancamento de ACOS crítico (${p27FmtDec.format(acosHoje)}%)`,
+          prioridade: `urgente`,
+          prioridadeLabel: `Urgente`,
+          ia: false,
+          peso: 94,
+          condicao: () => acosCritico && !semAds,
+          partes: [
+            `ACOS acima da zona segura consome o lucro bruto; travar lance máximo por clique e direcionar mídia apenas para intenção exata.`,
+          ],
+        },
+        {
+          titulo: `Corte de desperdício em leilões e termos negativos com IA`,
+          prioridade: sim.otimizarAds || acosCritico ? `urgente` : `alta`,
+          prioridadeLabel: sim.otimizarAds || acosCritico ? `Urgente` : `Prioridade Alta`,
+          ia: true,
+          peso: 95,
+          condicao: () => sim.otimizarAds || acosAlto || acosCritico,
+          partes: [
+            `Usar IA sobre relatórios de busca para negativar termos sem venda semanalmente e baixar o ACOS de ${p27FmtDec.format(acosHoje)}% para `,
+            { gain: `${p27FmtDec.format(acosProj)}%` },
+            `.`,
+          ],
+        },
+        {
+          titulo: `Escala de palavras-chave e criativos com IA`,
+          prioridade: `alta`,
+          prioridadeLabel: `Prioridade Alta`,
+          ia: true,
+          peso: 88,
+          condicao: () => !sim.otimizarAds && !acosAlto && !acosCritico,
+          partes: [
+            `Aplicar IA para descobrir nichos de cauda longa com CPC baixo e gerar variações de criativos escalando até `,
+            res.projetado.visitas > base.visitas
+              ? { gain: `${p27FmtInt.format(res.projetado.visitas)} visitas/mês` }
+              : `tráfego qualificado`,
+            `.`,
+          ],
+        },
+        {
+          titulo: `Escala controlada de visitas pagas + externas`,
           prioridade: `alta`,
           prioridadeLabel: `Prioridade Alta`,
           ia: false,
+          peso: 84,
+          condicao: () => visitasSubiram && !semAds,
           partes: [
-            sim.otimizarAds
-              ? [
-                  `Reduzir desperdício levando o investimento para `,
-                  { gain: `${formatarMoedaAbreviadaP27(res.projetado.ads).completo}/mês` },
-                  ` preservando o volume de vendas.`,
-                ]
-              : [
-                  `Reinvestir parte do ganho de conversão para capturar `,
-                  res.projetado.visitas > base.visitas
-                    ? { gain: `${p27FmtInt.format(res.projetado.visitas)} visitas/mês` }
-                    : `tráfego qualificado`,
-                  ` com ACOS saudável.`,
-                ],
-          ].flat(),
+            `Distribuir parte do investimento para capturar `,
+            { gain: `${p27FmtInt.format(res.projetado.visitas)} visitas/mês` },
+            ` combinando Ads de marketplace e tráfego externo direcionado.`,
+          ],
         },
         {
-          titulo: `Motor orgânico + tráfego externo qualificado`,
+          titulo: `Motor de ranqueamento orgânico sustentável`,
           prioridade: `atencao`,
           prioridadeLabel: `Atenção`,
           ia: false,
+          peso: 70,
           partes: [
-            `Alimentar velocidade de vendas dos anúncios principais para sustentar ranqueamento orgânico duradouro sem depender 100% de leilão.`,
+            `Alimentar recorrência de vendas e conversão acima da média da categoria para reduzir dependência exclusiva de leilão pago.`,
           ],
         },
-      ],
+      ]),
     },
     {
       id: `canais`,
@@ -3484,41 +3707,71 @@ function gerarAnalisePlano2027({ canais, sim, base, res }) {
       horizonte: `Q2–Q3 2027 · Expansão`,
       metaDestaque:
         deltaFat > 0 ? `Potencial: +${fatGainTxt}/mês` : `Diversificação multi-canal`,
-      contexto: `Diversificar canais reduz risco operacional, enquanto IA acelera a adaptação de catálogo, organiza o envio Full e valida rebates sem sacrificar margem.`,
-      acoes: [
+      contexto:
+        qtdCanais === 1
+          ? `Operar somente em ${nomesAtivos} concentra todo seu risco; abrir novos marketplaces, ativar ${textoFull} e usar IA na adaptação de catálogo destrava crescimento sólido.`
+          : naoOperados.length === 0
+          ? `Presente nos 5 marketplaces, seu salto em 2027 vem de aprofundar ${textoFull}, filtrar rebates pela margem e orquestrar estoque com IA.`
+          : `Expandir de ${nomesAtivos} para ${nomesExpansao} somado a ${textoFull} e curadoria por IA reduz dependência de um único canal.`,
+      acoes: selecionarAcoesPilar([
         {
-          titulo:
-            naoOperados.length > 0
-              ? `Expansão gradual para ${nomesExpansao}`
-              : `Aprofundamento nos 5 marketplaces`,
+          titulo: `Desconcentração urgente do canal ${nomesAtivos}`,
+          prioridade: `urgente`,
+          prioridadeLabel: `Urgente`,
+          ia: false,
+          peso: 96,
+          condicao: () => qtdCanais === 1,
+          partes: [
+            `Reduzir risco de algoritmo/comissão replicando seus 10–15 SKUs campeões em ${nomesExpansao} para capturar `,
+            sim.expandirCanais || deltaFat > 0
+              ? { gain: `+${fatGainTxt}/mês` }
+              : { gain: `+20% em visitas` },
+            `.`,
+          ],
+        },
+        {
+          titulo: `Roteiro de entrada em ${nomesExpansao}`,
           prioridade: `alta`,
           prioridadeLabel: `Prioridade Alta`,
           ia: false,
+          peso: sim.expandirCanais ? 90 : 80,
+          condicao: () => qtdCanais >= 2 && naoOperados.length > 0,
           partes: [
-            naoOperados.length > 0
-              ? `Iniciar pelos 10–20 SKUs de maior giro e margem validada, replicando anúncios já otimizados nos novos canais.`
-              : `Expandir catálogo exclusivo, lojas oficiais e formatos de destaque dentro dos 5 canais já ativos.`,
+            `Levar os 20 SKUs de maior giro e margem validada para ${nomesExpansao}, aproveitando estrutura fixa já paga.`,
+          ],
+        },
+        {
+          titulo: `Lojas oficiais e expansão D2C/B2B nos 5 canais`,
+          prioridade: `alta`,
+          prioridadeLabel: `Prioridade Alta`,
+          ia: false,
+          peso: 84,
+          condicao: () => naoOperados.length === 0,
+          partes: [
+            `Consolidar marca própria nos 5 marketplaces e abrir linha exclusiva de kits/D2C para capturar margens superiores.`,
           ],
         },
         {
           titulo: `Adaptação de catálogo e previsão de Full com IA`,
-          prioridade: `urgente`,
-          prioridadeLabel: `Urgente`,
+          prioridade: qtdCanais === 1 || sim.expandirCanais ? `urgente` : `alta`,
+          prioridadeLabel: qtdCanais === 1 || sim.expandirCanais ? `Urgente` : `Prioridade Alta`,
           ia: true,
+          peso: 94,
           partes: [
-            `Empregar IA para adaptar títulos e atributos às regras de cada canal em escala, prever reposição Curva A no Fulfillment e simular cenários de rebate antes de aprovar campanhas.`,
+            `Empregar IA para traduzir títulos/atributos às regras de cada marketplace em escala, prever reposição em ${textoFull} e simular rebate antes de aprovar ofertas.`,
           ],
         },
         {
-          titulo: `Adoção de Full + rebate estratégico por margem`,
-          prioridade: `atencao`,
-          prioridadeLabel: `Atenção`,
+          titulo: `Filtro matemático de rebate (margem de ${sim.margem}%)`,
+          prioridade: margemApertada ? `urgente` : `atencao`,
+          prioridadeLabel: margemApertada ? `Urgente` : `Atenção`,
           ia: false,
+          peso: margemApertada ? 91 : 72,
           partes: [
-            `Posicionar os campeões no Full para ativar entrega rápida e entrar apenas em campanhas onde o rebate preserve a margem unitária.`,
+            `Aderir a campanhas subsidiadas e selos Full somente quando a simulação provar ganho líquido por pedido após frete e comissão.`,
           ],
         },
-      ],
+      ]),
     },
     {
       id: `sazonal`,
@@ -3527,38 +3780,67 @@ function gerarAnalisePlano2027({ canais, sim, base, res }) {
       horizonte: `Sazonal 2027 · Picos de Demanda`,
       metaDestaque:
         ganhoAnual > 0 ? `Projeção anual: +${anualGainTxt}` : `Planejamento 12 meses`,
-      contexto: `Datas sazonais concentram os maiores picos de faturamento e lucro do ano quando estoque, precificação dinâmica com IA e verba são preparados com antecedência.`,
-      acoes: [
+      contexto:
+        hasShopee || hasShein
+          ? `Com operação ativa em ${nomesAtivos}, Datas Duplas (3.3 a 12.12) somam picos mensais às grandes datas; IA preditiva evita ruptura e protege sua margem.`
+          : `Datas sazonais concentram os maiores picos de lucro do ano quando estoque em ${textoFull}, precificação dinâmica com IA e Ads são preparados 45 dias antes.`,
+      acoes: selecionarAcoesPilar([
+        {
+          titulo: `Calendário de Datas Duplas (3.3 a 12.12) + picos`,
+          prioridade: `alta`,
+          prioridadeLabel: `Prioridade Alta`,
+          ia: false,
+          peso: 90,
+          condicao: () => hasShopee || hasShein,
+          partes: [
+            `Estruturar estoque, cupons com margem travada e verba extra de Ads para as Datas Duplas mensais de ${hasShopee ? `Shopee` : `Shein`}, além de Black Friday e Natal.`,
+          ],
+        },
+        {
+          titulo: `Operação de guerra para grandes picos (${p27FmtInt.format(res.projetado.pedidos)} ped/mês)`,
+          prioridade: `alta`,
+          prioridadeLabel: `Prioridade Alta`,
+          ia: false,
+          peso: 89,
+          condicao: () => (porte === `escala` || porte === `enterprise`) && !hasShopee && !hasShein,
+          partes: [
+            `Abastecer ${textoFull} com 60 dias de folga e pré-aquecer Ads 14 dias antes de Consumidor, Mães, Prime Day, Black Friday e Natal.`,
+          ],
+        },
+        {
+          titulo: `Foco cirúrgico nas 4 datas mais rentáveis`,
+          prioridade: `alta`,
+          prioridadeLabel: `Prioridade Alta`,
+          ia: false,
+          peso: 84,
+          condicao: () => porte === `iniciante` || porte === `crescimento`,
+          partes: [
+            `Concentrar capital de giro nas 4 datas de maior aderência ao catálogo (Consumidor, Mães/Namorados, Black Friday e Natal) para girar estoque rápido.`,
+          ],
+        },
         {
           titulo: `Previsão de demanda e precificação sazonal com IA`,
           prioridade: `urgente`,
           prioridadeLabel: `Urgente`,
           ia: true,
+          peso: 95,
           partes: [
-            `Usar IA preditiva sobre histórico e tendências de busca para dimensionar estoque sem ruptura/encalhe, calibrar preços por elasticidade e antecipar picos.`,
-          ],
-        },
-        {
-          titulo: `Abastecimento Full e Ads 45 dias antes`,
-          prioridade: `alta`,
-          prioridadeLabel: `Prioridade Alta`,
-          ia: false,
-          partes: [
-            `Garantir estoque e histórico de relevância para Dia do Consumidor (mar), Mães (mai), Namorados (jun), Prime Day / Datas Duplas (jul–out), Black Friday (nov) e Natal (dez).`,
-          ],
-        },
-        {
-          titulo: `Ofertas e combos sazonais protegidos`,
-          prioridade: `atencao`,
-          prioridadeLabel: `Atenção`,
-          ia: false,
-          partes: [
-            `Criar kits temáticos de maior ticket para capturar demanda de presentes mantendo `,
+            `Usar IA preditiva sobre histórico e tendências de busca para dimensionar compras sem encalhe/ruptura e calibrar preço dinâmico preservando `,
             ganhoAnual > 0 ? { gain: `+${anualGainTxt}/ano` } : `margem saudável`,
             `.`,
           ],
         },
-      ],
+        {
+          titulo: `Kits presenteáveis e proteção contra alta de CPC`,
+          prioridade: `atencao`,
+          prioridadeLabel: `Atenção`,
+          ia: false,
+          peso: 72,
+          partes: [
+            `Subir pacotes de maior ticket (rumo a ${formatarMoedaSliderP27(sim.ticket)}) e aquecer Ads antes da semana do evento para fugir do leilão caro.`,
+          ],
+        },
+      ]),
     },
   ];
 
@@ -4467,11 +4749,8 @@ function TelaProjeto2027({ onVoltar, focusRef }) {
               (0, A.jsxs)(`div`, {
                 className: `opl-screen-enter`,
                 style: {
-                  display: `flex`,
-                  flexDirection: `column`,
-                  gap: `clamp(8px, 1.1vh, 11px)`,
-                  height: `100%`,
-                  minHeight: 0,
+                  display: `grid`,
+                  gap: `10px`,
                 },
                 children: [
                   (0, A.jsxs)(`div`, {
@@ -5837,38 +6116,6 @@ function TelaProjeto2027({ onVoltar, focusRef }) {
                                           j
                                         )
                                       ),
-                                    }),
-                                    (0, A.jsxs)(`div`, {
-                                      className: `p27-pillar-footer`,
-                                      children: [
-                                        (0, A.jsx)(`button`, {
-                                          type: `button`,
-                                          className: `btn-secondary p27-btn-sm`,
-                                          disabled: pilarAtivo === 0,
-                                          onClick: () =>
-                                            setPilarAtivo((p) => Math.max(0, p - 1)),
-                                          children: `← Pilar anterior`,
-                                        }),
-                                        (0, A.jsxs)(`span`, {
-                                          className: `p27-pillar-count`,
-                                          children: [
-                                            `Pilar `,
-                                            pilarAtivo + 1,
-                                            ` de `,
-                                            analisePlano.planos.length,
-                                          ],
-                                        }),
-                                        (0, A.jsx)(`button`, {
-                                          type: `button`,
-                                          className: `btn-secondary p27-btn-sm`,
-                                          disabled: pilarAtivo === analisePlano.planos.length - 1,
-                                          onClick: () =>
-                                            setPilarAtivo((p) =>
-                                              Math.min(analisePlano.planos.length - 1, p + 1)
-                                            ),
-                                          children: `Próximo pilar →`,
-                                        }),
-                                      ],
                                     }),
                                   ],
                                 }),
