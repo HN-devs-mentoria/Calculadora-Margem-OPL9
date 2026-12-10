@@ -549,15 +549,59 @@
         flex-shrink: 0;
       }
 
-      .p27-topbar-spacer {
-        width: 78px;
+      .p27-hn-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 5px 7px;
+        border-radius: 999px;
+        background: #101524;
+        border: 1px solid rgba(113, 48, 240, 0.38);
         flex-shrink: 0;
       }
 
-      @media (width <= 760px) {
-        .p27-topbar-spacer {
+      .p27-hn-cta .hn-avatar {
+        width: 34px;
+        height: 34px;
+      }
+
+      .p27-hn-copy {
+        display: grid;
+        gap: 1px;
+        line-height: 1.12;
+        padding-right: 2px;
+      }
+
+      .p27-hn-name {
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 740;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+
+      .p27-hn-sub {
+        font-size: 10.5px;
+        color: #94a3b8;
+        white-space: nowrap;
+      }
+
+      .insta.hn-insta.p27-hn-insta-btn {
+        width: auto;
+        margin: 0;
+        padding: 7px 12px;
+        font-size: 12px;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      @media (width <= 1120px) {
+        .p27-hn-copy {
           display: none;
         }
+      }
+
+      @media (width <= 760px) {
         .p27-step-btn:not([aria-current="step"]) .p27-step-label {
           display: none;
         }
@@ -566,6 +610,15 @@
         }
         .p27-step-sep {
           width: 8px;
+        }
+      }
+
+      @media (width <= 520px) {
+        .p27-hn-cta .hn-avatar {
+          display: none;
+        }
+        .p27-hn-cta {
+          padding: 3px;
         }
       }
 
@@ -4291,9 +4344,42 @@ function TelaProjeto2027({ onVoltar, focusRef }) {
                 }),
               }),
             }),
-            (0, A.jsx)(`span`, {
-              className: `p27-topbar-spacer`,
-              "aria-hidden": `true`,
+            (0, A.jsxs)(`div`, {
+              className: `p27-hn-cta`,
+              children: [
+                (0, A.jsx)(`span`, {
+                  className: `hn-avatar`,
+                  children: (0, A.jsx)(`img`, { src: ct, alt: `Henrique Niada` }),
+                }),
+                (0, A.jsxs)(`div`, {
+                  className: `p27-hn-copy`,
+                  children: [
+                    (0, A.jsx)(`span`, {
+                      className: `p27-hn-name`,
+                      children: `Henrique Niada`,
+                    }),
+                    (0, A.jsx)(`span`, {
+                      className: `p27-hn-sub`,
+                      children: `Mais sistemas de IA para marketplace`,
+                    }),
+                  ],
+                }),
+                (0, A.jsxs)(`a`, {
+                  className: `insta hn-insta p27-hn-insta-btn`,
+                  href: `https://instagram.com/${lt}`,
+                  target: `_blank`,
+                  rel: `noreferrer`,
+                  title: `Para conhecer e ter acesso a mais sistemas de IA focados em marketplace, siga o Henrique no Instagram.`,
+                  children: [
+                    (0, A.jsx)(`span`, { className: `insta-glare`, "aria-hidden": `true` }),
+                    (0, A.jsxs)(`span`, {
+                      className: `insta-label`,
+                      children: [`@`, lt],
+                    }),
+                    (0, A.jsx)(Me, { size: 14 }),
+                  ],
+                }),
+              ],
             }),
           ],
         }),
